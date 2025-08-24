@@ -1,0 +1,236 @@
+<Window x:Class="RL_automatique.AnalysisWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Transfer Function Analysis Results" Height="900" Width="1400"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+    
+    <Window.Resources>
+        <!-- Color Resources -->
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#FF1A1A2E"/>
+        <SolidColorBrush x:Key="SecondaryBrush" Color="#FF16213E"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#FF0F3460"/>
+        <SolidColorBrush x:Key="HighlightBrush" Color="#FFE94560"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="SubtleBrush" Color="#FFB0B0B0"/>
+        
+        <!-- Card Style -->
+        <Style x:Key="AnalysisCard" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource SecondaryBrush}"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="Black" Direction="315" ShadowDepth="8" Opacity="0.3" BlurRadius="15"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <!-- Header Text Style -->
+        <Style x:Key="CardHeader" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Foreground" Value="{StaticResource HighlightBrush}"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+        
+        <!-- Content Text Style -->
+        <Style x:Key="ContentText" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <Setter Property="LineHeight" Value="18"/>
+        </Style>
+        
+        <!-- Button Style -->
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource HighlightBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                BorderBrush="{TemplateBinding BorderBrush}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFD63651"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    
+    <Grid>
+        <!-- Background -->
+        <Rectangle Fill="{StaticResource PrimaryBrush}" RadiusX="15" RadiusY="15"/>
+        
+        <!-- Title Bar -->
+        <Grid Height="50" VerticalAlignment="Top">
+            <Rectangle Fill="{StaticResource AccentBrush}" RadiusX="15" RadiusY="15"/>
+            <Grid Margin="20,0">
+                <TextBlock Text="📊 Analysis Results Dashboard" 
+                          FontFamily="Segoe UI" 
+                          FontWeight="Bold" 
+                          FontSize="20" 
+                          Foreground="{StaticResource TextBrush}"
+                          VerticalAlignment="Center"/>
+                
+                <Button Content="✕" 
+                       Style="{StaticResource ActionButton}"
+                       Width="30" Height="30" 
+                       Padding="0" 
+                       FontSize="16"
+                       Background="Transparent"
+                       HorizontalAlignment="Right"
+                       Click="CloseButton_Click"/>
+            </Grid>
+        </Grid>
+        
+        <!-- Main Content -->
+        <ScrollViewer Margin="20,70,20,60" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- Top Row -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- Transfer Function Display -->
+                    <Border Grid.Column="0" Style="{StaticResource AnalysisCard}">
+                        <StackPanel>
+                            <TextBlock Text="🔢 Transfer Function" Style="{StaticResource CardHeader}"/>
+                            <TextBlock x:Name="TransferFunctionText" 
+                                      Style="{StaticResource ContentText}"
+                                      TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- System Properties -->
+                    <Border Grid.Column="1" Style="{StaticResource AnalysisCard}">
+                        <StackPanel>
+                            <TextBlock Text="⚙️ System Properties" Style="{StaticResource CardHeader}"/>
+                            <TextBlock x:Name="SystemPropertiesText" 
+                                      Style="{StaticResource ContentText}"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Stability Analysis -->
+                    <Border Grid.Column="2" Style="{StaticResource AnalysisCard}">
+                        <StackPanel>
+                            <TextBlock Text="📈 Stability Analysis" Style="{StaticResource CardHeader}"/>
+                            <TextBlock x:Name="StabilityText" 
+                                      Style="{StaticResource ContentText}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                
+                <!-- Middle Row -->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- Poles and Zeros -->
+                    <Border Grid.Column="0" Style="{StaticResource AnalysisCard}">
+                        <StackPanel>
+                            <TextBlock Text="🎯 Poles and Zeros" Style="{StaticResource CardHeader}"/>
+                            <TextBlock x:Name="PolesZerosText" 
+                                      Style="{StaticResource ContentText}"
+                                      MaxHeight="300"
+                                      TextWrapping="Wrap"/>
+                            <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto">
+                                <TextBlock x:Name="PolesZerosDetailText" 
+                                          Style="{StaticResource ContentText}"/>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Performance Metrics -->
+                    <Border Grid.Column="1" Style="{StaticResource AnalysisCard}">
+                        <StackPanel>
+                            <TextBlock Text="📊 Performance Metrics" Style="{StaticResource CardHeader}"/>
+                            <TextBlock x:Name="PerformanceText" 
+                                      Style="{StaticResource ContentText}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                
+                <!-- Bottom Row -->
+                <Grid Grid.Row="2">
+                    <Border Style="{StaticResource AnalysisCard}">
+                        <StackPanel>
+                            <TextBlock Text="📋 Complete Analysis Summary" Style="{StaticResource CardHeader}"/>
+                            <ScrollViewer MaxHeight="200" VerticalScrollBarVisibility="Auto">
+                                <TextBlock x:Name="SummaryText" 
+                                          Style="{StaticResource ContentText}"
+                                          TextWrapping="Wrap"/>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+        
+        <!-- Action Buttons -->
+        <StackPanel Orientation="Horizontal" 
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Bottom" 
+                   Margin="0,0,0,20">
+            
+            <Button Content="💾 Export Results" 
+                   Style="{StaticResource ActionButton}"
+                   Click="ExportButton_Click"/>
+            
+            <Button Content="📈 Show Plots" 
+                   Style="{StaticResource ActionButton}"
+                   Click="ShowPlotsButton_Click"/>
+            
+            <Button Content="🔄 Refresh Analysis" 
+                   Style="{StaticResource ActionButton}"
+                   Click="RefreshButton_Click"/>
+            
+            <Button Content="📁 Open 2.cs File" 
+                   Style="{StaticResource ActionButton}"
+                   Click="OpenFileButton_Click"/>
+        </StackPanel>
+        
+        <!-- Status Bar -->
+        <Border Height="30" 
+               VerticalAlignment="Bottom" 
+               Background="{StaticResource AccentBrush}"
+               CornerRadius="0,0,15,15">
+            <TextBlock x:Name="StatusText" 
+                      Text="Analysis complete - All results ready"
+                      Foreground="{StaticResource TextBrush}"
+                      VerticalAlignment="Center"
+                      Margin="15,0"/>
+        </Border>
+    </Grid>
+</Window>
