@@ -1,10 +1,10 @@
-# RL Automatique - Transfer Function Analyzer Pro
+#  Automatique - Transfer Function Analyzer Pro
 
-## 🚀 Professional Transfer Function Analysis Tool
+##  Professional Transfer Function Analysis Tool
 
 A sophisticated, visually appealing C# WPF application for analyzing discrete-time transfer functions G(z) = N(z)/D(z) with advanced animations and modular architecture.
 
-### ✨ Features
+###  Features
 
 - **Modern UI Design**: Dark theme with glassmorphism effects and smooth animations
 - **Professional Analysis**: Comprehensive transfer function analysis including:
@@ -18,7 +18,7 @@ A sophisticated, visually appealing C# WPF application for analyzing discrete-ti
 - **Export Capabilities**: Save results in multiple formats
 - **Drag & Drop Interface**: Intuitive user experience
 
-### 🏗️ Project Structure
+###  Project Structure
 
 ```
 C:\Users\LENOVO\Desktop\RL_automatique\
@@ -37,7 +37,7 @@ C:\Users\LENOVO\Desktop\RL_automatique\
 └── README.md                    # This file
 ```
 
-### 🛠️ Setup Instructions
+###  Setup Instructions
 
 1. **Prerequisites**:
    - .NET 8.0 SDK or later
@@ -63,7 +63,7 @@ C:\Users\LENOVO\Desktop\RL_automatique\
    - Open `RL_automatique.csproj` in Visual Studio
    - Press F5 to build and run
 
-### 📖 Usage Guide
+###  Usage Guide
 
 1. **Launch Application**: Start the application to see the modern UI
 2. **Enter Transfer Function**:
@@ -77,7 +77,7 @@ C:\Users\LENOVO\Desktop\RL_automatique\
 4. **View Results**: Analysis window shows comprehensive results
 5. **Modular Output**: Check `2.cs` file for generated code
 
-### 🎯 Key Components
+###  Key Components
 
 #### MainWindow
 - Professional dark UI with animations
@@ -96,7 +96,7 @@ C:\Users\LENOVO\Desktop\RL_automatique\
 - Frequency response plots
 - Performance metrics and system classification
 
-### 🔧 Modular Architecture
+###  Modular Architecture
 
 The application generates modular code in `2.cs` containing:
 - Transfer function coefficients
@@ -105,7 +105,7 @@ The application generates modular code in `2.cs` containing:
 - Performance metrics
 - Utility methods for analysis execution
 
-### 📊 Analysis Capabilities
+###  Analysis Capabilities
 
 - **Stability Analysis**: Unit circle pole locations
 - **Root Finding**: Numerical methods for poles/zeros
@@ -113,7 +113,7 @@ The application generates modular code in `2.cs` containing:
 - **Time Domain**: Step and impulse response simulation
 - **Performance Metrics**: Overshoot, settling time, steady-state values
 
-### 🎨 Design Features
+###  Design Features
 
 - **Dark Theme**: Modern professional appearance
 - **Glassmorphism Effects**: Transparent elements with blur
@@ -121,7 +121,7 @@ The application generates modular code in `2.cs` containing:
 - **Responsive Layout**: Adaptive to different screen sizes
 - **Typography**: Segoe UI for readability
 
-### 🚀 Advanced Features
+###  Advanced Features
 
 - Real-time visualization updates
 - Export to multiple formats (TXT, CSV)
@@ -129,7 +129,7 @@ The application generates modular code in `2.cs` containing:
 - Comprehensive error handling
 - Professional reporting
 
-### 📝 Example Usage
+###  Example Usage
 
 ```csharp
 // Example transfer function: G(z) = (z + 0.5)/(z² - 0.8z + 0.15)
@@ -138,16 +138,4 @@ The application generates modular code in `2.cs` containing:
 // Results in stable second-order system with specific performance characteristics
 ```
 
-### 🔄 Continuous Updates
-
-The modular design allows for easy extension and modification. The `2.cs` file is regenerated with each analysis, providing up-to-date results in a reusable format.
-
-### 📞 Support
-
-For technical support or feature requests, refer to the comprehensive error handling built into the application or check the generated analysis summaries.
-
 ---
-
-**Built with ❤️ for Control Systems Engineering**
-
-*Professional transfer function analysis made beautiful and accessible*
